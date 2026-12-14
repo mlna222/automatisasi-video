@@ -1,45 +1,44 @@
 import React from "react";
 import { Composition } from "remotion";
-import { MyComposition } from "./Composition";
-import { YouTubeIntro3D } from "./youtube/YouTubeIntro3D";
 import {
-  YouTubeChapterBumper3D,
-} from "./youtube/YouTubeChapterBumper3D";
-import { YouTubeOutro3D } from "./youtube/YouTubeOutro3D";
+  LongEpisode,
+  ShortEpisode,
+  getLongDurationFrames,
+  getShortDurationFrames,
+} from "./engine/StoryTimeline";
+
+const SHORTS = [
+  { id: "Glarys-Ep01-Short01-PostIt", chapterIndex: 0 },
+  { id: "Glarys-Ep01-Short02-Microwave", chapterIndex: 1 },
+  { id: "Glarys-Ep01-Short03-PotatoChips", chapterIndex: 2 },
+  { id: "Glarys-Ep01-Short04-Velcro", chapterIndex: 3 },
+  { id: "Glarys-Ep01-Short05-Penicillin", chapterIndex: 4 },
+  { id: "Glarys-Ep01-Short06-Popsicle", chapterIndex: 5 },
+] as const;
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
-      <MyComposition />
       <Composition
-        id="YouTubeIntro3D"
-        component={YouTubeIntro3D}
-        durationInFrames={180}
+        id="Glarys-Ep01-AccidentalInventions-Long"
+        component={LongEpisode}
+        durationInFrames={getLongDurationFrames(30)}
         fps={30}
         width={1920}
         height={1080}
       />
-      <Composition
-        id="YouTubeChapterBumper3D"
-        component={YouTubeChapterBumper3D}
-        durationInFrames={90}
-        fps={30}
-        width={1920}
-        height={1080}
-        defaultProps={{
-          partNumber: 1,
-          title: "Asal-Usul Sepatu Hak Tinggi",
-          subtitle: "Dari medan perang Persia ke ikon mode",
-        }}
-      />
-      <Composition
-        id="YouTubeOutro3D"
-        component={YouTubeOutro3D}
-        durationInFrames={180}
-        fps={30}
-        width={1920}
-        height={1080}
-      />
+      {SHORTS.map((s) => (
+        <Composition
+          key={s.id}
+          id={s.id}
+          component={ShortEpisode}
+          durationInFrames={getShortDurationFrames(s.chapterIndex, 30)}
+          fps={30}
+          width={1080}
+          height={1920}
+          defaultProps={{ chapterIndex: s.chapterIndex }}
+        />
+      ))}
     </>
   );
 };
