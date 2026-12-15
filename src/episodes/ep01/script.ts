@@ -114,10 +114,9 @@ export const OUTRO: Beat[] = [
 export const CTA: Beat = B("cta", {
   bg: "sunburst",
   sfx: "sparkle",
-  chars: [everyman({ x: 36, mood: "excited", pose: "wave" })],
+  chars: [everyman({ x: 56, mood: "excited", pose: "wave" })],
   callouts: [
-    { kind: "badge", x: 64, y: 30, text: "FULL VIDEO ON THE CHANNEL", color: "#E74C3C", size: 1.0, delay: 0.3 },
-    { kind: "badge", x: 64, y: 50, text: "GLARYS STORYTELLING", color: "#2F80ED", size: 1.0, delay: 1.2 },
+    { kind: "badge", x: 50, y: 16, text: "GLARYS STORYTELLING", color: "#2F80ED", size: 0.82, delay: 0.4 },
   ],
 });
 
@@ -136,14 +135,18 @@ const ch1: Chapter = {
     callouts: [{ kind: "counter", x: 70, y: 26, from: 0, to: 5, suffix: " YEARS", color: "#FF4D4D", delay: 0.6 }],
   }),
   beats: [
-    B("c1_1", {
-      bg: "lab",
-      chars: [silver({ x: 34, mood: "happy", pose: "hold", holding: "flask" })],
-      callouts: [
-        { kind: "year", x: 70, y: 24, text: "1968" },
-        { kind: "badge", x: 70, y: 40, text: "3M LAB", color: "#2F80ED", delay: 0.9 },
-      ],
-    }),
+    B(
+      "c1_1",
+      {
+        bg: "lab",
+        chars: [silver({ x: 34, mood: "happy", pose: "hold", holding: "flask" })],
+        callouts: [
+          { kind: "year", x: 70, y: 24, text: "1968" },
+          { kind: "badge", x: 70, y: 40, text: "3M LAB", color: "#2F80ED", delay: 0.9 },
+        ],
+      },
+      false
+    ),
     B("c1_2", {
       bg: "lab",
       chars: [silver({ x: 36, mood: "sad", pose: "shrug" })],
@@ -174,18 +177,22 @@ const ch1: Chapter = {
       },
       false
     ),
-    B("c1_4", {
-      bg: "office",
-      chars: [
-        silver({ x: 24, mood: "excited", pose: "point" }),
-        cowork({ x: 58, mood: "sad", pose: "shrug", flip: true }),
-        cowork2({ x: 80, mood: "neutral", pose: "down", flip: true }),
-      ],
-      callouts: [
-        { kind: "counter", x: 50, y: 14, from: 0, to: 5, suffix: " YEARS OF PITCHING", color: "#FF4D4D", delay: 0.3, size: 0.9 },
-        { kind: "bubble", x: 70, y: 34, icon: "question", delay: 3.0 },
-      ],
-    }),
+    B(
+      "c1_4",
+      {
+        bg: "office",
+        chars: [
+          silver({ x: 24, mood: "excited", pose: "point" }),
+          cowork({ x: 58, mood: "sad", pose: "shrug", flip: true }),
+          cowork2({ x: 80, mood: "neutral", pose: "down", flip: true }),
+        ],
+        callouts: [
+          { kind: "counter", x: 50, y: 14, from: 0, to: 5, suffix: " YEARS OF PITCHING", color: "#FF4D4D", delay: 0.3, size: 0.9 },
+          { kind: "bubble", x: 70, y: 34, icon: "question", delay: 3.0 },
+        ],
+      },
+      false
+    ),
     B(
       "c1_5",
       {
@@ -343,15 +350,19 @@ const ch2: Chapter = {
       },
       false
     ),
-    B("c2_6", {
-      bg: "factory",
-      chars: [percy({ x: 30, mood: "smug", pose: "point" })],
-      props: [{ name: "radar", x: 64, y: 54, size: 0.24 }],
-      callouts: [
-        { kind: "badge", x: 64, y: 22, text: "INVISIBLE WAVES", color: "#2F80ED", delay: 0.5 },
-        { kind: "badge", x: 76, y: 78, text: "NO FLAME!", color: "#E74C3C", delay: 2.6 },
-      ],
-    }),
+    B(
+      "c2_6",
+      {
+        bg: "factory",
+        chars: [percy({ x: 30, mood: "smug", pose: "point" })],
+        props: [{ name: "radar", x: 64, y: 54, size: 0.24 }],
+        callouts: [
+          { kind: "badge", x: 64, y: 22, text: "INVISIBLE WAVES", color: "#2F80ED", delay: 0.5 },
+          { kind: "badge", x: 76, y: 78, text: "NO FLAME!", color: "#E74C3C", delay: 2.6 },
+        ],
+      },
+      false
+    ),
     B("c2_7", {
       bg: "kitchen",
       chars: [percy({ x: 26, mood: "happy", pose: "point", scale: 0.8 })],
@@ -375,15 +386,19 @@ const ch2: Chapter = {
       },
       false
     ),
-    B("c2_9", {
-      bg: "kitchen",
-      chars: [cowork2({ x: 32, mood: "happy", pose: "hold", holding: "popcorn" })],
-      props: [{ name: "microwave", x: 68, y: 58, size: 0.28 }],
-      callouts: [
-        { kind: "year", x: 68, y: 18, text: "1967" },
-        { kind: "badge", x: 68, y: 34, text: "COUNTERTOP MODEL", color: "#2FB36D", delay: 1.0 },
-      ],
-    }),
+    B(
+      "c2_9",
+      {
+        bg: "kitchen",
+        chars: [cowork2({ x: 32, mood: "happy", pose: "hold", holding: "popcorn" })],
+        props: [{ name: "microwave", x: 68, y: 58, size: 0.28 }],
+        callouts: [
+          { kind: "year", x: 68, y: 18, text: "1967" },
+          { kind: "badge", x: 68, y: 34, text: "COUNTERTOP MODEL", color: "#2FB36D", delay: 1.0 },
+        ],
+      },
+      false
+    ),
     B("c2_10", {
       bg: "kitchen",
       sfx: "ding",
@@ -419,16 +434,20 @@ const ch3: Chapter = {
         { kind: "badge", x: 68, y: 38, text: "SARATOGA SPRINGS", color: "#2F80ED", delay: 0.9 },
       ],
     }),
-    B("c3_2", {
-      bg: "restaurant",
-      chars: [rich({ x: 28, mood: "angry", pose: "point" }), crum({ x: 70, mood: "sad", pose: "shrug", flip: true })],
-      props: [{ name: "fries", x: 50, y: 70, size: 0.16 }],
-      callouts: [
-        { kind: "badge", x: 28, y: 22, text: "TOO THICK!", color: "#E74C3C", delay: 0.4 },
-        { kind: "badge", x: 50, y: 34, text: "TOO SOGGY!", color: "#E67E22", delay: 1.6 },
-        { kind: "badge", x: 72, y: 22, text: "NOT SALTY!", color: "#8E44AD", delay: 2.8 },
-      ],
-    }),
+    B(
+      "c3_2",
+      {
+        bg: "restaurant",
+        chars: [rich({ x: 28, mood: "angry", pose: "point" }), crum({ x: 70, mood: "sad", pose: "shrug", flip: true })],
+        props: [{ name: "fries", x: 50, y: 70, size: 0.16 }],
+        callouts: [
+          { kind: "badge", x: 28, y: 22, text: "TOO THICK!", color: "#E74C3C", delay: 0.4 },
+          { kind: "badge", x: 50, y: 34, text: "TOO SOGGY!", color: "#E67E22", delay: 1.6 },
+          { kind: "badge", x: 72, y: 22, text: "NOT SALTY!", color: "#8E44AD", delay: 2.8 },
+        ],
+      },
+      false
+    ),
     B("c3_3", {
       bg: "kitchen",
       chars: [crum({ x: 32, mood: "angry", pose: "hold", holding: "potato" })],
@@ -472,15 +491,19 @@ const ch3: Chapter = {
         { kind: "burst", x: 84, y: 40, text: "TWIST!", color: "#FF4D4D", delay: 1.2, size: 0.7 },
       ],
     }),
-    B("c3_7", {
-      bg: "hall",
-      chars: [crum({ x: 28, mood: "neutral", pose: "shrug" }), mom({ x: 66, mood: "smug", pose: "shrug", flip: true })],
-      callouts: [
-        { kind: "badge", x: 48, y: 18, text: "PROBABLY A LEGEND", color: "#7F8C8D", delay: 0.4 },
-        { kind: "bubble", x: 66, y: 28, icon: "question", delay: 2.4 },
-        { kind: "badge", x: 66, y: 8, text: "KATE WICKS?", color: "#8E44AD", delay: 3.2, size: 0.8 },
-      ],
-    }),
+    B(
+      "c3_7",
+      {
+        bg: "hall",
+        chars: [crum({ x: 28, mood: "neutral", pose: "shrug" }), mom({ x: 66, mood: "smug", pose: "shrug", flip: true })],
+        callouts: [
+          { kind: "badge", x: 48, y: 18, text: "PROBABLY A LEGEND", color: "#7F8C8D", delay: 0.4 },
+          { kind: "bubble", x: 66, y: 28, icon: "question", delay: 2.4 },
+          { kind: "badge", x: 66, y: 8, text: "KATE WICKS?", color: "#8E44AD", delay: 3.2, size: 0.8 },
+        ],
+      },
+      false
+    ),
     B(
       "c3_8",
       {
@@ -535,17 +558,21 @@ const ch4: Chapter = {
         { kind: "badge", x: 72, y: 36, text: "THE ALPS", color: "#2F80ED", delay: 0.9 },
       ],
     }),
-    B("c4_2", {
-      bg: "kitchen",
-      chars: [george({ x: 34, mood: "shock", pose: "shrug" })],
-      props: [
-        { name: "burr", x: 58, y: 50, size: 0.14, delay: 0.3, float: true },
-        { name: "burr", x: 70, y: 62, size: 0.14, delay: 0.6, float: true },
-        { name: "burr", x: 80, y: 46, size: 0.14, delay: 0.9, float: true },
-        { name: "burr", x: 24, y: 58, size: 0.12, delay: 1.2, float: true },
-      ],
-      callouts: [{ kind: "badge", x: 68, y: 24, text: "BURRS EVERYWHERE!", color: "#8A9A2B", delay: 0.8 }],
-    }),
+    B(
+      "c4_2",
+      {
+        bg: "kitchen",
+        chars: [george({ x: 34, mood: "shock", pose: "shrug" })],
+        props: [
+          { name: "burr", x: 58, y: 50, size: 0.14, delay: 0.3, float: true },
+          { name: "burr", x: 70, y: 62, size: 0.14, delay: 0.6, float: true },
+          { name: "burr", x: 80, y: 46, size: 0.14, delay: 0.9, float: true },
+          { name: "burr", x: 24, y: 58, size: 0.12, delay: 1.2, float: true },
+        ],
+        callouts: [{ kind: "badge", x: 68, y: 24, text: "BURRS EVERYWHERE!", color: "#8A9A2B", delay: 0.8 }],
+      },
+      false
+    ),
     B(
       "c4_3",
       {
@@ -588,15 +615,19 @@ const ch4: Chapter = {
         { kind: "badge", x: 50, y: 12, text: "“IMPOSSIBLE!”", color: "#E74C3C", delay: 0.5 },
       ],
     }),
-    B("c4_7", {
-      bg: "factory",
-      chars: [george({ x: 30, mood: "think", pose: "hold", holding: "velcro" }), cowork({ x: 70, mood: "happy", pose: "point", flip: true })],
-      props: [{ name: "gear", x: 50, y: 30, size: 0.14, float: true }],
-      callouts: [
-        { kind: "badge", x: 72, y: 24, text: "LYON, FRANCE", color: "#2F80ED", delay: 0.8 },
-        { kind: "badge", x: 36, y: 12, text: "COTTON WORE OUT", color: "#E67E22", delay: 3.4, size: 0.85 },
-      ],
-    }),
+    B(
+      "c4_7",
+      {
+        bg: "factory",
+        chars: [george({ x: 30, mood: "think", pose: "hold", holding: "velcro" }), cowork({ x: 70, mood: "happy", pose: "point", flip: true })],
+        props: [{ name: "gear", x: 50, y: 30, size: 0.14, float: true }],
+        callouts: [
+          { kind: "badge", x: 72, y: 24, text: "LYON, FRANCE", color: "#2F80ED", delay: 0.8 },
+          { kind: "badge", x: 36, y: 12, text: "COTTON WORE OUT", color: "#E67E22", delay: 3.4, size: 0.85 },
+        ],
+      },
+      false
+    ),
     B("c4_8", {
       bg: "factory",
       sfx: "cash",
@@ -703,12 +734,16 @@ const ch5: Chapter = {
       },
       false
     ),
-    B("c5_6", {
-      bg: "night",
-      chars: [fleming({ x: 34, mood: "sad", pose: "down" })],
-      props: [{ name: "calendar", x: 68, y: 50, size: 0.26, float: true }],
-      callouts: [{ kind: "counter", x: 68, y: 22, from: 0, to: 10, suffix: " YEARS FORGOTTEN", color: "#7F8C8D", size: 0.8, delay: 0.5 }],
-    }),
+    B(
+      "c5_6",
+      {
+        bg: "night",
+        chars: [fleming({ x: 34, mood: "sad", pose: "down" })],
+        props: [{ name: "calendar", x: 68, y: 50, size: 0.26, float: true }],
+        callouts: [{ kind: "counter", x: 68, y: 22, from: 0, to: 10, suffix: " YEARS FORGOTTEN", color: "#7F8C8D", size: 0.8, delay: 0.5 }],
+      },
+      false
+    ),
     B("c5_7", {
       bg: "lab",
       chars: [florey({ x: 24, mood: "happy", pose: "point" }), cowork2({ x: 56, mood: "excited", pose: "up", flip: true, acc: ["coat"] })],
@@ -728,19 +763,23 @@ const ch5: Chapter = {
       },
       false
     ),
-    B("c5_9", {
-      bg: "factory",
-      sfx: "cash",
-      chars: [florey({ x: 28, mood: "excited", pose: "up" })],
-      props: [
-        { name: "gear", x: 58, y: 44, size: 0.2, float: true },
-        { name: "flask", x: 74, y: 62, size: 0.2, delay: 0.6 },
-      ],
-      callouts: [
-        { kind: "year", x: 68, y: 16, text: "1944" },
-        { kind: "badge", x: 68, y: 82, text: "D-DAY SUPPLY", color: "#2FB36D", delay: 1.0 },
-      ],
-    }),
+    B(
+      "c5_9",
+      {
+        bg: "factory",
+        sfx: "cash",
+        chars: [florey({ x: 28, mood: "excited", pose: "up" })],
+        props: [
+          { name: "gear", x: 58, y: 44, size: 0.2, float: true },
+          { name: "flask", x: 74, y: 62, size: 0.2, delay: 0.6 },
+        ],
+        callouts: [
+          { kind: "year", x: 68, y: 16, text: "1944" },
+          { kind: "badge", x: 68, y: 82, text: "D-DAY SUPPLY", color: "#2FB36D", delay: 1.0 },
+        ],
+      },
+      false
+    ),
     B("c5_10", {
       bg: "hall",
       sfx: "sparkle",
@@ -814,12 +853,16 @@ const ch6: Chapter = {
       },
       false
     ),
-    B("c6_6", {
-      bg: "dusk",
-      chars: [frank({ x: 40, mood: "think", pose: "think", scale: 1.1 })],
-      props: [{ name: "calendar", x: 72, y: 46, size: 0.26, float: true }],
-      callouts: [{ kind: "counter", x: 72, y: 20, from: 0, to: 18, suffix: " YEARS LATER", color: "#8E44AD", size: 0.8, delay: 0.6 }],
-    }),
+    B(
+      "c6_6",
+      {
+        bg: "dusk",
+        chars: [frank({ x: 40, mood: "think", pose: "think", scale: 1.1 })],
+        props: [{ name: "calendar", x: 72, y: 46, size: 0.26, float: true }],
+        callouts: [{ kind: "counter", x: 72, y: 20, from: 0, to: 18, suffix: " YEARS LATER", color: "#8E44AD", size: 0.8, delay: 0.6 }],
+      },
+      false
+    ),
     B("c6_7", {
       bg: "street",
       sfx: "cash",
@@ -839,15 +882,19 @@ const ch6: Chapter = {
       },
       false
     ),
-    B("c6_9", {
-      bg: "factory",
-      chars: [frank({ x: 30, mood: "happy", pose: "point", scale: 1.1 })],
-      props: [{ name: "popsicle", x: 68, y: 54, size: 0.26, float: true }],
-      callouts: [
-        { kind: "year", x: 68, y: 18, text: "1925" },
-        { kind: "badge", x: 68, y: 82, text: "RIGHTS SOLD", color: "#2F80ED", delay: 1.0 },
-      ],
-    }),
+    B(
+      "c6_9",
+      {
+        bg: "factory",
+        chars: [frank({ x: 30, mood: "happy", pose: "point", scale: 1.1 })],
+        props: [{ name: "popsicle", x: 68, y: 54, size: 0.26, float: true }],
+        callouts: [
+          { kind: "year", x: 68, y: 18, text: "1925" },
+          { kind: "badge", x: 68, y: 82, text: "RIGHTS SOLD", color: "#2F80ED", delay: 1.0 },
+        ],
+      },
+      false
+    ),
     B("c6_10", {
       bg: "night",
       sfx: "sparkle",

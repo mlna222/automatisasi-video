@@ -4,6 +4,7 @@ import type { Beat } from "./types";
 import { TIMING, getBeatDurationFrames, getBeatTiming } from "./AudioManifest";
 import { CHAPTER_CARD_FRAMES, ChapterCard } from "./ChapterCard";
 import { PunchyCaptions } from "./PunchyCaptions";
+import { ShortRelatedVideoCTA, ShortTopChrome } from "./ShortChrome";
 import { ShotView } from "./ShotView";
 import { CHAPTERS, CTA, INTRO, OUTRO } from "../episodes/ep01/script";
 
@@ -19,6 +20,21 @@ type Segment =
       dur: number;
       from: number;
     };
+
+type ShortMeta = {
+  partNumber: number;
+  label: string;
+  accentColor: string;
+  totalFrames: number;
+};
+
+function getShortBeatDurationFrames(id: string, fps: number): number {
+  const bt = getBeatTiming(id);
+  const lastWordEnd = bt.words?.length ? bt.words[bt.words.length - 1].e : bt.dur - 0.3;
+  // Trim excess trailing silence in Shorts while preserving every spoken word cleanly
+  const trimmedSec = Math.max(Math.min(bt.dur, lastWordEnd + 0.14), bt.dur - 0.28);
+  return Math.max(30, Math.round(trimmedSec * fps));
+}
 
 function buildLongSegments(fps: number): { segments: Segment[]; totalFrames: number } {
   const segments: Segment[] = [];
@@ -66,7 +82,7 @@ function buildShortSegments(chapterIndex: number, fps: number): { segments: Segm
   const segments: Segment[] = [];
   let cursor = 0;
   for (const beat of shortBeats) {
-    const dur = getBeatDurationFrames(beat.id, fps);
+    const dur = getShortBeatDurationFrames(beat.id, fps);
     segments.push({ kind: "beat", beat, dur, from: cursor });
     cursor += dur;
   }
@@ -82,7 +98,8 @@ export const getShortDurationFrames = (chapterIndex: number, fps = 30): number =
 const RenderTimeline: React.FC<{
   segments: Segment[];
   showCaptions: boolean;
-}> = ({ segments, showCaptions }) => {
+  shortMeta?: ShortMeta;
+}> = ({ segments, showCaptions, shortMeta }) => {
   return (
     <AbsoluteFill style={{ backgroundColor: "#ffffff" }}>
       {TIMING.hasBgm && (
@@ -107,6 +124,7 @@ const RenderTimeline: React.FC<{
         }
 
         const bt = getBeatTiming(seg.beat.id);
+        const isCta = !!shortMeta && seg.beat.id === CTA.id;
         return (
           <Sequence key={`${seg.beat.id}-${idx}`} from={seg.from} durationInFrames={seg.dur}>
             {bt.hasAudio && (
@@ -119,12 +137,21 @@ const RenderTimeline: React.FC<{
               />
             )}
             <ShotView shot={seg.beat.shot} dur={seg.dur} />
-            {showCaptions && bt.words && bt.words.length > 0 && (
+            {showCaptions && !isCta && bt.words && bt.words.length > 0 && (
               <PunchyCaptions words={bt.words} durFrames={seg.dur} />
             )}
+            {isCta && <ShortRelatedVideoCTA />}
           </Sequence>
         );
       })}
+      {shortMeta && (
+        <ShortTopChrome
+          partNumber={shortMeta.partNumber}
+          label={shortMeta.label}
+          accentColor={shortMeta.accentColor}
+          totalFrames={shortMeta.totalFrames}
+        />
+      )}
     </AbsoluteFill>
   );
 };
@@ -137,6 +164,18 @@ export const LongEpisode: React.FC = () => {
 export const ShortEpisode: React.FC<{ chapterIndex: number }> = ({
   chapterIndex,
 }) => {
-  const { segments } = buildShortSegments(chapterIndex, 30);
-  return <RenderTimeline segments={segments} showCaptions={true} />;
+  const ch = CHAPTERS[chapterIndex] ?? CHAPTERS[0];
+  const { segments, totalFrames } = buildShortSegments(chapterIndex, 30);
+  return (
+    <RenderTimeline
+      segments={segments}
+      showCaptions={true}
+      shortMeta={{
+        partNumber: ch.n,
+        label: ch.label,
+        accentColor: ch.color,
+        totalFrames,
+      }}
+    />
+  );
 };

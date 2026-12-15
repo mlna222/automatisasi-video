@@ -25,8 +25,8 @@ export const useLayout = () => {
   // In portrait the 16:9 layout percentages are squeezed toward the centre so
   // that the same shots stay readable in both formats.
   const px = (x: number) => (portrait ? (w * (50 + (x - 50) * 0.72)) / 100 : (w * x) / 100);
-  const py = (y: number) => (portrait ? (h * (48 + (y - 50) * 0.72)) / 100 : (h * y) / 100);
-  const cs = portrait ? 1.32 : 1;
+  const py = (y: number) => (portrait ? (h * (40.6 + (y - 50) * 0.716)) / 100 : (h * y) / 100);
+  const cs = portrait ? 1.5 : 1;
   return { w, h, portrait, unit, px, py, cs };
 };
 

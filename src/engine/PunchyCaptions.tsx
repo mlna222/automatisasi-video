@@ -1,10 +1,10 @@
 import React, { useMemo } from "react";
-import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import type { WordTiming } from "./AudioManifest";
-import { FONT, OUTLINE, pop } from "./theme";
+import { FONT, OUTLINE } from "./theme";
 
 type Chunk = {
-  text: string;
+  words: WordTiming[];
   s: number;
   e: number;
 };
@@ -30,14 +30,14 @@ export const PunchyCaptions: React.FC<{
         first.w.length <= 7;
       if (canPair) {
         out.push({
-          text: `${first.w} ${next.w}`,
+          words: [first, next],
           s: first.s,
           e: next.e,
         });
         i += 2;
       } else {
         out.push({
-          text: first.w,
+          words: [first],
           s: first.s,
           e: first.e,
         });
@@ -56,16 +56,20 @@ export const PunchyCaptions: React.FC<{
   if (!active) return null;
 
   const startFrame = Math.round(active.s * fps);
-  const scale = pop(frame, fps, startFrame);
-  const fontSize = Math.round(width * 0.082);
-  const strokePx = Math.max(8, Math.round(fontSize * 0.14));
+  const scale = spring({
+    frame: frame - startFrame,
+    fps,
+    config: { damping: 10, stiffness: 250, mass: 0.45 },
+  });
+  const fontSize = Math.round(width * 0.088);
+  const strokePx = Math.max(10, Math.round(fontSize * 0.15));
 
   return (
     <AbsoluteFill
       style={{
         justifyContent: "flex-end",
         alignItems: "center",
-        paddingBottom: "18%",
+        paddingBottom: "27%",
         pointerEvents: "none",
       }}
     >
@@ -73,18 +77,39 @@ export const PunchyCaptions: React.FC<{
         style={{
           fontFamily: FONT,
           fontSize,
-          lineHeight: 1.05,
+          lineHeight: 1.04,
           textAlign: "center",
-          color: "#FFFFFF",
           WebkitTextStroke: `${strokePx}px ${OUTLINE}`,
           paintOrder: "stroke fill",
-          filter: "drop-shadow(0 8px 0 rgba(0, 0, 0, 0.35))",
-          transform: `scale(${Math.max(0.7, scale)})`,
+          filter: "drop-shadow(0 8px 0 rgba(0, 0, 0, 0.42))",
+          transform: `scale(${Math.max(0.72, scale)})`,
           maxWidth: "88%",
-          textTransform: "lowercase",
+          textTransform: "uppercase",
+          display: "flex",
+          flexWrap: "wrap",
+          justifyContent: "center",
+          gap: "0.24em",
         }}
       >
-        {active.text}
+        {active.words.map((wt, wi) => {
+          const isLast = wi === active.words.length - 1;
+          const nextW = active.words[wi + 1];
+          const isSpoken =
+            active.words.length === 1 ||
+            (t >= wt.s && (isLast || t < nextW.s));
+          return (
+            <span
+              key={`${wt.w}-${wi}`}
+              style={{
+                color: isSpoken ? "#FFE135" : "#FFFFFF",
+                display: "inline-block",
+                transform: isSpoken ? "scale(1.06)" : "scale(1)",
+              }}
+            >
+              {wt.w}
+            </span>
+          );
+        })}
       </div>
     </AbsoluteFill>
   );
