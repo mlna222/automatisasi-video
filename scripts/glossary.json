@@ -1,0 +1,36 @@
+{
+  "brand_name": "Glarys Storytelling",
+  "forbidden_short_cta_phrases": [
+    "subscribe",
+    "full video is on the channel",
+    "want all six accidents",
+    "link in bio",
+    "follow for more"
+  ],
+  "common_typos": {
+    "glary storytelling": "Glarys Storytelling",
+    "rathon": "Raytheon",
+    "george crumb": "George Crum",
+    "kate wixs": "Kate Wicks",
+    "george deestrol": "George de Mestral",
+    "george deestrel": "George de Mestral",
+    "howard flory": "Howard Florey",
+    "erns chain": "Ernst Chain",
+    "frank eper": "Frank Epperson",
+    "himynel": "hymnal",
+    "midong": "mid-song",
+    "boisee": "Boise",
+    "penicellin": "penicillin",
+    "laura scutter": "Laura Scudder"
+  },
+  "rules": {
+    "target_fps": 30,
+    "min_short_seconds": 45.0,
+    "max_short_seconds": 60.0,
+    "min_long_seconds": 480.0,
+    "min_wpm": 120,
+    "max_wpm": 185,
+    "disallow_consecutive_same_cam": true,
+    "withhold_invention_in_beat_1": true
+  }
+}

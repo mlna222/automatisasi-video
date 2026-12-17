@@ -14,7 +14,6 @@ export const ShortTopChrome: React.FC<{
   const progressPct = Math.min(100, Math.max(0, (frame / Math.max(1, totalFrames - 1)) * 100));
   const pillEnter = pop(frame, fps, 2);
 
-  // Full size during first 4 seconds, then settles gently into a compact header pill
   const miniProgress = interpolate(frame, [fps * 3.8, fps * 4.4], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
@@ -24,7 +23,6 @@ export const ShortTopChrome: React.FC<{
 
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
-      {/* Top progress bar */}
       <div
         style={{
           position: "absolute",
@@ -45,7 +43,6 @@ export const ShortTopChrome: React.FC<{
         />
       </div>
 
-      {/* Comic 2D Top Hook Pill */}
       <div
         style={{
           position: "absolute",
@@ -89,7 +86,7 @@ export const ShortRelatedVideoCTA: React.FC = () => {
     fps,
     config: { damping: 11, stiffness: 190, mass: 0.55 },
   });
-  const bounce = Math.sin(frame * 0.38) * 14;
+  const bounce = Math.sin(frame * 0.38) * 10;
 
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
@@ -97,61 +94,25 @@ export const ShortRelatedVideoCTA: React.FC = () => {
         style={{
           position: "absolute",
           left: "6%",
-          bottom: "7%",
+          bottom: "4.5%",
           display: "flex",
-          flexDirection: "column",
-          alignItems: "flex-start",
-          gap: 10,
+          flexDirection: "row",
+          alignItems: "center",
+          gap: 14,
           transform: `scale(${Math.max(0, enter)})`,
           transformOrigin: "0% 100%",
         }}
       >
-        <div
-          style={{
-            background: "#FFE135",
-            border: `5px solid ${OUTLINE}`,
-            borderRadius: 20,
-            padding: `${Math.round(width * 0.014)}px ${Math.round(width * 0.036)}px`,
-            boxShadow: `0 7px 0 ${OUTLINE}`,
-            fontFamily: FONT,
-            fontSize: Math.round(width * 0.042),
-            lineHeight: 1.05,
-            color: OUTLINE,
-            textTransform: "uppercase",
-          }}
-        >
-          WATCH ALL 6 STORIES
-        </div>
-
-        <div
-          style={{
-            background: "#FF4D4D",
-            border: `4px solid ${OUTLINE}`,
-            borderRadius: 14,
-            padding: `${Math.round(width * 0.01)}px ${Math.round(width * 0.028)}px`,
-            boxShadow: `0 5px 0 ${OUTLINE}`,
-            fontFamily: FONT,
-            fontSize: Math.round(width * 0.031),
-            color: "#FFFFFF",
-            WebkitTextStroke: `4px ${OUTLINE}`,
-            paintOrder: "stroke fill",
-            textTransform: "uppercase",
-          }}
-        >
-          FULL 10-MIN VIDEO
-        </div>
-
         {/* Bouncing comic arrow pointing bottom-left toward YouTube Shorts Related Video link */}
         <div
           style={{
-            marginLeft: 14,
-            transform: `translate(${-bounce * 0.45}px, ${bounce * 0.6}px)`,
+            transform: `translate(${-bounce * 0.4}px, ${bounce * 0.65}px)`,
           }}
         >
           <svg
             viewBox="0 0 110 110"
-            width={Math.round(width * 0.12)}
-            height={Math.round(width * 0.12)}
+            width={Math.round(width * 0.11)}
+            height={Math.round(width * 0.11)}
             style={{ overflow: "visible" }}
           >
             <path
@@ -171,6 +132,44 @@ export const ShortRelatedVideoCTA: React.FC = () => {
               strokeLinejoin="round"
             />
           </svg>
+        </div>
+
+        <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+          <div
+            style={{
+              background: "#FFE135",
+              border: `5px solid ${OUTLINE}`,
+              borderRadius: 16,
+              padding: `${Math.round(width * 0.01)}px ${Math.round(width * 0.028)}px`,
+              boxShadow: `0 6px 0 ${OUTLINE}`,
+              fontFamily: FONT,
+              fontSize: Math.round(width * 0.036),
+              lineHeight: 1.05,
+              color: OUTLINE,
+              textTransform: "uppercase",
+            }}
+          >
+            WATCH ALL 6 STORIES
+          </div>
+
+          <div
+            style={{
+              alignSelf: "flex-start",
+              background: "#FF4D4D",
+              border: `4px solid ${OUTLINE}`,
+              borderRadius: 12,
+              padding: `${Math.round(width * 0.007)}px ${Math.round(width * 0.022)}px`,
+              boxShadow: `0 4px 0 ${OUTLINE}`,
+              fontFamily: FONT,
+              fontSize: Math.round(width * 0.026),
+              color: "#FFFFFF",
+              WebkitTextStroke: `3px ${OUTLINE}`,
+              paintOrder: "stroke fill",
+              textTransform: "uppercase",
+            }}
+          >
+            FULL 10-MIN VIDEO
+          </div>
         </div>
       </div>
     </AbsoluteFill>

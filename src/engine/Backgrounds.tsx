@@ -1,23 +1,32 @@
 import React from "react";
 import type { BgName } from "./types";
 import type { Layout } from "./theme";
+import { OUTLINE } from "./theme";
 
-type Preset = { top: string; bottom: string; floor: string; floorY: number; deco: string[]; wall?: string };
+type Preset = {
+  top: string;
+  bottom: string;
+  floor: string;
+  floorY: number;
+  deco: string[];
+  indoor?: boolean;
+  band?: string;
+};
 
 const BG: Record<BgName, Preset> = {
-  sky: { top: "#7CCBFF", bottom: "#DFF4FF", floor: "#7CCB6A", floorY: 80, deco: ["sun", "clouds", "hills"] },
-  street: { top: "#9ED8FF", bottom: "#F3E9D2", floor: "#8E949C", floorY: 82, deco: ["clouds", "buildings"] },
-  lab: { top: "#BDE8E1", bottom: "#D7F3EE", floor: "#5E8691", floorY: 82, deco: ["shelves", "window"] },
-  office: { top: "#F5E6C8", bottom: "#F8EFDB", floor: "#B98A5E", floorY: 82, deco: ["window", "frames"] },
-  kitchen: { top: "#FFD9A6", bottom: "#FFE9C8", floor: "#C98B5B", floorY: 82, deco: ["tiles", "window"] },
-  night: { top: "#141D45", bottom: "#2E4382", floor: "#1E2A55", floorY: 80, deco: ["stars", "moon"] },
-  church: { top: "#E9D5AE", bottom: "#F2E4C6", floor: "#8A5A3B", floorY: 82, deco: ["stained", "pews"] },
-  restaurant: { top: "#F7D1C2", bottom: "#FBE3D6", floor: "#9C6B4A", floorY: 82, deco: ["awning", "tables"] },
-  mountain: { top: "#8FD0FF", bottom: "#E3F5FF", floor: "#6FBF5A", floorY: 80, deco: ["sun", "mountains", "clouds"] },
+  sky: { top: "#6DC2FF", bottom: "#DCF3FF", floor: "#72C861", floorY: 80, deco: ["sun", "sunbeam", "clouds", "hills"] },
+  street: { top: "#9AD5FF", bottom: "#F3E9D2", floor: "#868D96", floorY: 82, deco: ["clouds", "buildings"] },
+  lab: { top: "#B4E4DC", bottom: "#D7F3EE", floor: "#577D88", floorY: 82, deco: ["tiles", "shelves", "window"], indoor: true, band: "#8CCBC1" },
+  office: { top: "#F2E1C2", bottom: "#F8EFDB", floor: "#B58357", floorY: 82, deco: ["window", "sunbeam", "frames"], indoor: true, band: "#DFC8A0" },
+  kitchen: { top: "#FFD59E", bottom: "#FFE9C8", floor: "#C78654", floorY: 82, deco: ["tiles", "window"], indoor: true, band: "#F6BE7C" },
+  night: { top: "#121B42", bottom: "#2B3F7D", floor: "#1A254F", floorY: 80, deco: ["stars", "moon"] },
+  church: { top: "#E6D0A6", bottom: "#F2E4C6", floor: "#845536", floorY: 82, deco: ["stained", "sunbeam", "pews"], indoor: true, band: "#D4B88A" },
+  restaurant: { top: "#F5CCB9", bottom: "#FBE3D6", floor: "#966544", floorY: 82, deco: ["awning", "tables"], indoor: true, band: "#E9B59E" },
+  mountain: { top: "#87CCFF", bottom: "#E3F5FF", floor: "#69BC54", floorY: 80, deco: ["sun", "mountains", "clouds"] },
   sunburst: { top: "#FFD84D", bottom: "#FFC21A", floor: "#F59E0B", floorY: 84, deco: ["rays"] },
-  dusk: { top: "#6C5BA8", bottom: "#FFB38A", floor: "#5A4A7A", floorY: 82, deco: ["clouds", "hills"] },
-  hall: { top: "#EEE3D2", bottom: "#F7EFE2", floor: "#C0A98C", floorY: 82, deco: ["frames"] },
-  factory: { top: "#CBD3DB", bottom: "#E3E8ED", floor: "#7B848E", floorY: 82, deco: ["gears", "window"] },
+  dusk: { top: "#6654A4", bottom: "#FFB38A", floor: "#544473", floorY: 82, deco: ["clouds", "hills"] },
+  hall: { top: "#ECE0CE", bottom: "#F7EFE2", floor: "#BC9F82", floorY: 82, deco: ["sunbeam", "frames"], indoor: true, band: "#DAC9B2" },
+  factory: { top: "#C5CED7", bottom: "#E3E8ED", floor: "#727B85", floorY: 82, deco: ["gears", "window"], indoor: true, band: "#AEB8C3" },
 };
 
 const rng = (seed: number) => () => {
@@ -30,6 +39,7 @@ export const Background: React.FC<{ name: BgName; L: Layout; frame: number }> = 
   const { w, h, px, py, unit } = L;
   const fy = py(P.floorY);
   const id = `g-${name}`;
+  const patId = `tex-${name}`;
 
   const deco = (d: string, i: number): React.ReactNode => {
     switch (d) {
@@ -60,14 +70,23 @@ export const Background: React.FC<{ name: BgName; L: Layout; frame: number }> = 
         return (
           <g key={i}>
             <circle cx={px(82)} cy={py(18)} r={unit * 0.1} fill="#FFE27A" />
-            <circle cx={px(82)} cy={py(18)} r={unit * 0.14} fill="#FFE27A" opacity={0.3} />
+            <circle cx={px(82)} cy={py(18)} r={unit * 0.145} fill="#FFE27A" opacity={0.32} />
           </g>
         );
+      case "sunbeam": {
+        const sway = Math.sin(frame * 0.04) * w * 0.015;
+        return (
+          <g key={i} opacity={0.18}>
+            <polygon points={`${px(68) + sway},0 ${px(88) + sway},0 ${px(45) + sway},${fy} ${px(22) + sway},${fy}`} fill="#FFF9D6" />
+            <polygon points={`${px(86) + sway},0 ${px(98) + sway},0 ${px(64) + sway},${fy} ${px(50) + sway},${fy}`} fill="#FFF9D6" />
+          </g>
+        );
+      }
       case "clouds":
         return (
           <g key={i} fill="#FFFFFF" opacity={0.9}>
             {[0, 1, 2].map((k) => {
-              const cx = ((px(20 + k * 32) + frame * (0.25 + k * 0.1)) % (w + 400)) - 200;
+              const cx = ((px(20 + k * 32) + frame * (0.28 + k * 0.12)) % (w + 420)) - 210;
               const cy = py(14 + (k % 2) * 9);
               return (
                 <g key={k}>
@@ -82,8 +101,8 @@ export const Background: React.FC<{ name: BgName; L: Layout; frame: number }> = 
       case "hills":
         return (
           <g key={i}>
-            <ellipse cx={px(20)} cy={fy + unit * 0.02} rx={unit * 0.5} ry={unit * 0.14} fill="#5DBB6B" opacity={0.7} />
-            <ellipse cx={px(75)} cy={fy + unit * 0.03} rx={unit * 0.6} ry={unit * 0.17} fill="#4FA95E" opacity={0.7} />
+            <ellipse cx={px(20)} cy={fy + unit * 0.02} rx={unit * 0.5} ry={unit * 0.14} fill="#5DBB6B" opacity={0.72} />
+            <ellipse cx={px(75)} cy={fy + unit * 0.03} rx={unit * 0.6} ry={unit * 0.17} fill="#4FA95E" opacity={0.72} />
           </g>
         );
       case "mountains":
@@ -117,9 +136,9 @@ export const Background: React.FC<{ name: BgName; L: Layout; frame: number }> = 
       case "window":
         return (
           <g key={i}>
-            <rect x={px(70)} y={py(16)} width={unit * 0.3} height={unit * 0.3} fill="#CBEBFF" stroke="#141414" strokeWidth={6} />
-            <line x1={px(70) + unit * 0.15} y1={py(16)} x2={px(70) + unit * 0.15} y2={py(16) + unit * 0.3} stroke="#141414" strokeWidth={5} />
-            <line x1={px(70)} y1={py(16) + unit * 0.15} x2={px(70) + unit * 0.3} y2={py(16) + unit * 0.15} stroke="#141414" strokeWidth={5} />
+            <rect x={px(70)} y={py(16)} width={unit * 0.3} height={unit * 0.3} fill="#CBEBFF" stroke={OUTLINE} strokeWidth={6} />
+            <line x1={px(70) + unit * 0.15} y1={py(16)} x2={px(70) + unit * 0.15} y2={py(16) + unit * 0.3} stroke={OUTLINE} strokeWidth={5} />
+            <line x1={px(70)} y1={py(16) + unit * 0.15} x2={px(70) + unit * 0.3} y2={py(16) + unit * 0.15} stroke={OUTLINE} strokeWidth={5} />
           </g>
         );
       case "shelves":
@@ -127,9 +146,9 @@ export const Background: React.FC<{ name: BgName; L: Layout; frame: number }> = 
           <g key={i}>
             {[26, 46].map((yy, k) => (
               <g key={k}>
-                <rect x={px(6)} y={py(yy)} width={unit * 0.55} height={10} fill="#8A6A4A" stroke="#141414" strokeWidth={4} />
+                <rect x={px(6)} y={py(yy)} width={unit * 0.55} height={10} fill="#8A6A4A" stroke={OUTLINE} strokeWidth={4} />
                 {[0, 1, 2, 3].map((b) => (
-                  <rect key={b} x={px(6) + 20 + b * unit * 0.12} y={py(yy) - unit * 0.08} width={unit * 0.07} height={unit * 0.08} rx={8} fill={["#7FD6C2", "#FF9EC4", "#FFD166", "#8EC5FF"][(b + k) % 4]} stroke="#141414" strokeWidth={4} />
+                  <rect key={b} x={px(6) + 20 + b * unit * 0.12} y={py(yy) - unit * 0.08} width={unit * 0.07} height={unit * 0.08} rx={8} fill={["#7FD6C2", "#FF9EC4", "#FFD166", "#8EC5FF"][(b + k) % 4]} stroke={OUTLINE} strokeWidth={4} />
                 ))}
               </g>
             ))}
@@ -144,7 +163,7 @@ export const Background: React.FC<{ name: BgName; L: Layout; frame: number }> = 
         );
       case "tiles":
         return (
-          <g key={i} stroke="#E8B77C" strokeWidth={3} opacity={0.8}>
+          <g key={i} stroke="#D8A76E" strokeWidth={3} opacity={0.45}>
             {Array.from({ length: 14 }, (_, k) => (
               <line key={`v${k}`} x1={(k * w) / 13} y1={py(8)} x2={(k * w) / 13} y2={fy} />
             ))}
@@ -173,7 +192,7 @@ export const Background: React.FC<{ name: BgName; L: Layout; frame: number }> = 
       case "stained":
         return (
           <g key={i}>
-            <path d={`M${px(70)} ${py(46)} L${px(70)} ${py(22)} Q${px(77)} ${py(8)} ${px(84)} ${py(22)} L${px(84)} ${py(46)} Z`} fill="#8E6BD6" stroke="#141414" strokeWidth={6} />
+            <path d={`M${px(70)} ${py(46)} L${px(70)} ${py(22)} Q${px(77)} ${py(8)} ${px(84)} ${py(22)} L${px(84)} ${py(46)} Z`} fill="#8E6BD6" stroke={OUTLINE} strokeWidth={6} />
             <path d={`M${px(77)} ${py(46)} L${px(77)} ${py(14)}`} stroke="#F4C430" strokeWidth={6} />
           </g>
         );
@@ -181,7 +200,7 @@ export const Background: React.FC<{ name: BgName; L: Layout; frame: number }> = 
         return (
           <g key={i}>
             {[0, 1].map((k) => (
-              <rect key={k} x={px(6 + k * 26)} y={fy - unit * 0.1} width={unit * 0.4} height={unit * 0.1} fill="#6B4226" stroke="#141414" strokeWidth={5} />
+              <rect key={k} x={px(6 + k * 26)} y={fy - unit * 0.1} width={unit * 0.4} height={unit * 0.1} fill="#6B4226" stroke={OUTLINE} strokeWidth={5} />
             ))}
           </g>
         );
@@ -196,16 +215,26 @@ export const Background: React.FC<{ name: BgName; L: Layout; frame: number }> = 
       case "tables":
         return (
           <g key={i}>
-            <ellipse cx={px(80)} cy={fy + unit * 0.02} rx={unit * 0.16} ry={unit * 0.04} fill="#B8845A" stroke="#141414" strokeWidth={5} />
+            <ellipse cx={px(80)} cy={fy + unit * 0.02} rx={unit * 0.16} ry={unit * 0.04} fill="#B8845A" stroke={OUTLINE} strokeWidth={5} />
           </g>
         );
-      case "gears":
+      case "gears": {
+        const rot1 = frame * 0.7;
+        const rot2 = -frame * 1.1;
         return (
-          <g key={i} opacity={0.35} fill="#9AA3AD" stroke="#141414" strokeWidth={5}>
-            <circle cx={px(14)} cy={py(30)} r={unit * 0.13} />
-            <circle cx={px(30)} cy={py(52)} r={unit * 0.09} />
+          <g key={i} opacity={0.35} fill="#9AA3AD" stroke={OUTLINE} strokeWidth={5}>
+            <g transform={`rotate(${rot1} ${px(14)} ${py(30)})`}>
+              <circle cx={px(14)} cy={py(30)} r={unit * 0.12} />
+              <line x1={px(14) - unit * 0.14} y1={py(30)} x2={px(14) + unit * 0.14} y2={py(30)} />
+              <line x1={px(14)} y1={py(30) - unit * 0.14} x2={px(14)} y2={py(30) + unit * 0.14} />
+            </g>
+            <g transform={`rotate(${rot2} ${px(30)} ${py(52)})`}>
+              <circle cx={px(30)} cy={py(52)} r={unit * 0.085} />
+              <line x1={px(30) - unit * 0.1} y1={py(52)} x2={px(30) + unit * 0.1} y2={py(52)} />
+            </g>
           </g>
         );
+      }
       default:
         return null;
     }
@@ -218,12 +247,20 @@ export const Background: React.FC<{ name: BgName; L: Layout; frame: number }> = 
           <stop offset="0%" stopColor={P.top} />
           <stop offset="100%" stopColor={P.bottom} />
         </linearGradient>
+        <pattern id={patId} width="24" height="24" patternUnits="userSpaceOnUse">
+          <circle cx="4" cy="6" r="1.3" fill="#000" opacity="0.045" />
+          <circle cx="17" cy="18" r="1.1" fill="#000" opacity="0.04" />
+        </pattern>
       </defs>
       <rect x={0} y={0} width={w} height={h} fill={`url(#${id})`} />
+      <rect x={0} y={0} width={w} height={fy} fill={`url(#${patId})`} />
+      {P.indoor && P.band && (
+        <rect x={0} y={fy - unit * 0.16} width={w} height={unit * 0.16} fill={P.band} opacity={0.55} />
+      )}
       {P.deco.map(deco)}
       <rect x={0} y={fy} width={w} height={h - fy} fill={P.floor} />
-      <rect x={0} y={fy} width={w} height={6} fill="#141414" opacity={0.85} />
-      <rect x={0} y={fy + 6} width={w} height={h - fy} fill="#000" opacity={0.04} />
+      <rect x={0} y={fy} width={w} height={h - fy} fill={`url(#${patId})`} />
+      <rect x={0} y={fy} width={w} height={6} fill={OUTLINE} opacity={0.85} />
     </svg>
   );
 };

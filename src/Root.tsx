@@ -24,8 +24,8 @@ export const RemotionRoot: React.FC = () => {
         component={LongEpisode}
         durationInFrames={getLongDurationFrames(30)}
         fps={30}
-        width={1920}
-        height={1080}
+        width={1280}
+        height={720}
       />
       {SHORTS.map((s) => (
         <Composition
@@ -36,7 +36,7 @@ export const RemotionRoot: React.FC = () => {
           fps={30}
           width={1080}
           height={1920}
-          defaultProps={{ chapterIndex: s.chapterIndex }}
+          defaultProps={{ chapterIndex: s.chapterIndex, previewSafeZone: false }}
         />
       ))}
     </>

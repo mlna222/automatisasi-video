@@ -1,8 +1,9 @@
 import React from "react";
-import { useCurrentFrame, useVideoConfig } from "remotion";
+import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import type { CharSpec, Mood, Pose } from "./types";
 import { PropShape } from "./Props";
-import { OUTLINE, easeInOut, pop, useLayout } from "./theme";
+import { OUTLINE, easeInOut, useLayout } from "./theme";
+import { getIdleFloat, getSpringProgress } from "./motionPresets";
 
 const SW = 7;
 const ink = { stroke: OUTLINE, strokeWidth: SW, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
@@ -18,7 +19,7 @@ const POSES: Record<Pose, { l: [number, number]; r: [number, number] }> = {
   head: { l: [46, 110], r: [154, 110] },
 };
 
-const Face: React.FC<{ mood: Mood; blink: boolean }> = ({ mood, blink }) => {
+const Face: React.FC<{ mood: Mood; blink: boolean; talkOpen: boolean }> = ({ mood, blink, talkOpen }) => {
   const eye = (cx: number, cy: number) => {
     if (mood === "happy" || mood === "excited") {
       return <path key={cx} d={`M${cx - 10} ${cy + 3} Q${cx} ${cy - 10} ${cx + 10} ${cy + 3}`} fill="none" {...ink} strokeWidth={6} />;
@@ -55,15 +56,18 @@ const Face: React.FC<{ mood: Mood; blink: boolean }> = ({ mood, blink }) => {
   };
 
   const mouth = (() => {
+    if (talkOpen && mood !== "shock" && mood !== "sad") {
+      return <ellipse cx="100" cy="126" rx="11" ry="9" fill="#8B1E2D" {...ink} strokeWidth={5} />;
+    }
     switch (mood) {
       case "happy":
         return <path d="M78 116 Q100 142 122 116" fill="none" {...ink} />;
       case "excited":
         return <path d="M76 114 Q100 156 124 114 Z" fill="#8B1E2D" {...ink} />;
       case "shock":
-        return <ellipse cx="100" cy="128" rx="10" ry="14" fill="#8B1E2D" {...ink} strokeWidth={5} />;
+        return <ellipse cx="100" cy="128" rx={talkOpen ? 12 : 9} ry={talkOpen ? 16 : 12} fill="#8B1E2D" {...ink} strokeWidth={5} />;
       case "sad":
-        return <path d="M82 134 Q100 114 118 134" fill="none" {...ink} />;
+        return <path d={talkOpen ? "M84 134 Q100 120 116 134 Z" : "M82 134 Q100 114 118 134"} fill={talkOpen ? "#8B1E2D" : "none"} {...ink} />;
       case "angry":
         return <path d="M82 130 Q100 118 118 130" fill="none" {...ink} />;
       case "think":
@@ -77,12 +81,8 @@ const Face: React.FC<{ mood: Mood; blink: boolean }> = ({ mood, blink }) => {
 
   return (
     <g>
-      {(mood === "happy" || mood === "excited") && (
-        <>
-          <circle cx="62" cy="112" r="9" fill="#FF9FB0" opacity={0.75} />
-          <circle cx="138" cy="112" r="9" fill="#FF9FB0" opacity={0.75} />
-        </>
-      )}
+      <circle cx="62" cy="112" r="9" fill="#FF9FB0" opacity={mood === "happy" || mood === "excited" ? 0.8 : 0.35} />
+      <circle cx="138" cy="112" r="9" fill="#FF9FB0" opacity={mood === "happy" || mood === "excited" ? 0.8 : 0.35} />
       {eye(78, 92)}
       {eye(122, 92)}
       {brows[mood].map((d, i) => (
@@ -93,7 +93,12 @@ const Face: React.FC<{ mood: Mood; blink: boolean }> = ({ mood, blink }) => {
   );
 };
 
-export const Capsule: React.FC<{ spec: CharSpec; index: number; dur: number }> = ({ spec, index, dur }) => {
+export const Capsule: React.FC<{
+  spec: CharSpec;
+  index: number;
+  dur: number;
+  speaking?: boolean;
+}> = ({ spec, index, dur, speaking = false }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const L = useLayout();
@@ -111,10 +116,17 @@ export const Capsule: React.FC<{ spec: CharSpec; index: number; dur: number }> =
 
   const heightPx = L.unit * 0.46 * (spec.scale ?? 1) * L.cs;
   const widthPx = heightPx / 2;
-  const s = pop(frame, fps, index * 3);
-  const bob = Math.sin(frame * 0.12 + seed) * (heightPx * 0.006);
+
+  // Squash-and-stretch entrance + organic idle float
+  const enter = getSpringProgress(frame, fps, "CHARACTER_BOUNCE", index * 3);
+  const scaleX = interpolate(enter, [0, 0.5, 1], [0.85, 1.07, 1.0]);
+  const scaleY = interpolate(enter, [0, 0.5, 1], [1.14, 0.94, 1.0]);
+  const enterY = interpolate(enter, [0, 1], [48, 0]);
+  const idle = getIdleFloat(frame, fps, heightPx * 0.006, 0.65, seed);
   const jump = mood === "excited" ? Math.abs(Math.sin(frame * 0.28 + seed)) * heightPx * 0.05 : 0;
+
   const blink = (frame + seed * 11) % 100 < 4;
+  const talkOpen = speaking && index === 0 && (Math.floor(frame / 4) + seed) % 2 === 0;
   const flipX = spec.flip ? -1 : 1;
 
   const wob = (k: number) => Math.sin(frame * 0.1 + seed + k) * 3.5;
@@ -140,6 +152,7 @@ export const Capsule: React.FC<{ spec: CharSpec; index: number; dur: number }> =
   const heldX = holdPose ? 100 : rh[0];
   const heldY = holdPose ? 226 : rh[1] - 24;
   const heldS = holdPose ? 0.66 : 0.52;
+  const uid = `c-${index}-${seed}`;
 
   return (
     <svg
@@ -149,21 +162,36 @@ export const Capsule: React.FC<{ spec: CharSpec; index: number; dur: number }> =
       style={{
         position: "absolute",
         left: L.px(x) - widthPx / 2,
-        top: L.py(y) - heightPx * 0.945 - jump + bob,
+        top: L.py(y) - heightPx * 0.945 - jump + enterY + idle.translateY,
         overflow: "visible",
-        transform: `scale(${s * flipX}, ${s})`,
+        transform: `scale(${scaleX * flipX}, ${scaleY}) rotate(${idle.rotateDeg * flipX}deg)`,
         transformOrigin: "50% 94.5%",
+        opacity: Math.min(1, enter * 2.5),
       }}
     >
+      <defs>
+        <radialGradient id={`${uid}-face`} cx="38%" cy="34%" r="65%">
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.42" />
+          <stop offset="70%" stopColor={skin} stopOpacity="0" />
+          <stop offset="100%" stopColor="#000000" stopOpacity="0.14" />
+        </radialGradient>
+        <linearGradient id={`${uid}-body`} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.22" />
+          <stop offset="55%" stopColor="#FFFFFF" stopOpacity="0" />
+          <stop offset="100%" stopColor="#000000" stopOpacity="0.18" />
+        </linearGradient>
+      </defs>
+
       {/* ground shadow */}
-      <ellipse cx="100" cy="380" rx="62" ry="9" fill="#000" opacity={0.16} />
+      <ellipse cx="100" cy="380" rx="64" ry="10" fill="#000" opacity={0.18} />
       {/* legs */}
       <line x1="82" y1="296" x2={82 + swing} y2="366" {...ink} strokeWidth={8} />
       <line x1="118" y1="296" x2={118 - swing} y2="366" {...ink} strokeWidth={8} />
       <ellipse cx={78 + swing} cy="374" rx="17" ry="8" fill={OUTLINE} />
       <ellipse cx={122 - swing} cy="374" rx="17" ry="8" fill={OUTLINE} />
-      {/* body capsule */}
+      {/* body capsule + subtle shading */}
       <rect x="54" y="148" width="92" height="156" rx="44" fill={spec.body} {...ink} />
+      <rect x="54" y="148" width="92" height="156" rx="44" fill={`url(#${uid}-body)`} />
       {acc.includes("coat") && (
         <g>
           <rect x="54" y="148" width="92" height="156" rx="44" fill="#FFFFFF" {...ink} />
@@ -190,8 +218,9 @@ export const Capsule: React.FC<{ spec: CharSpec; index: number; dur: number }> =
       )}
       <circle cx={lh[0]} cy={lh[1]} r="10" fill={skin} {...ink} strokeWidth={5} />
       <circle cx={rh[0]} cy={rh[1]} r="10" fill={skin} {...ink} strokeWidth={5} />
-      {/* head */}
+      {/* head + soft face shading */}
       <circle cx="100" cy="95" r="58" fill={skin} {...ink} />
+      <circle cx="100" cy="95" r="55" fill={`url(#${uid}-face)`} />
       {hair === "short" && <path d="M42 92 Q40 36 100 34 Q160 36 158 92 Q146 60 100 58 Q54 60 42 92 Z" fill={hairColor} {...ink} strokeWidth={5} />}
       {hair === "long" && (
         <g>
@@ -247,7 +276,7 @@ export const Capsule: React.FC<{ spec: CharSpec; index: number; dur: number }> =
           <path d="M118 64 Q178 58 184 76 L120 78 Z" fill={hatColor} />
         </g>
       )}
-      <Face mood={mood} blink={blink} />
+      <Face mood={mood} blink={blink} talkOpen={talkOpen} />
       {acc.includes("mustache") && <path d="M72 112 Q86 102 100 112 Q114 102 128 112 Q114 122 100 114 Q86 122 72 112 Z" fill={hairColor} {...ink} strokeWidth={4} />}
       {acc.includes("beard") && <path d="M48 112 Q56 168 100 168 Q144 168 152 112 Q140 140 100 140 Q60 140 48 112 Z" fill={hairColor} {...ink} strokeWidth={5} />}
       {acc.includes("glasses") && (

@@ -15,6 +15,19 @@ export type BgName =
   | "sky" | "street" | "lab" | "office" | "kitchen" | "night" | "church"
   | "restaurant" | "mountain" | "sunburst" | "dusk" | "hall" | "factory";
 
+export type CamType = "in" | "out" | "panL" | "panR" | "punch" | "shake" | "none";
+
+export type MapSpec = {
+  center: [number, number]; // [lon, lat]
+  fromCenter?: [number, number];
+  highlightIso?: string[];
+  pinLabel: string;
+  pinSub?: string;
+  routeFrom?: [number, number];
+  routeTo?: [number, number];
+  zoom?: number;
+};
+
 export type CharSpec = {
   x: number; // percent of stage width (16:9 layout)
   y?: number; // percent of stage height where the feet touch the ground
@@ -66,10 +79,11 @@ export type CalloutSpec = {
 
 export type Shot = {
   bg: BgName;
+  map?: MapSpec;
   chars?: CharSpec[];
   props?: PropSpec[];
   callouts?: CalloutSpec[];
-  cam?: "in" | "out" | "panL" | "panR" | "none";
+  cam?: CamType;
   sfx?: string;
   flash?: boolean;
   shake?: boolean;

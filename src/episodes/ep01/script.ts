@@ -129,6 +129,7 @@ const ch1: Chapter = {
   color: "#FFD43B",
   hook: B("c1_h", {
     bg: "sunburst",
+    cam: "punch",
     sfx: "pop",
     chars: [silver({ x: 38, mood: "sad", pose: "shrug" })],
     props: [{ name: "glue", x: 68, y: 66, size: 0.22, rot: 12, delay: 0.4 }],
@@ -149,6 +150,7 @@ const ch1: Chapter = {
     ),
     B("c1_2", {
       bg: "lab",
+      cam: "out",
       chars: [silver({ x: 36, mood: "sad", pose: "shrug" })],
       props: [
         { name: "glue", x: 64, y: 66, size: 0.2, delay: 0.3 },
@@ -205,6 +207,7 @@ const ch1: Chapter = {
     ),
     B("c1_6", {
       bg: "church",
+      cam: "panL",
       chars: [fry({ x: 34, mood: "happy", pose: "hold", holding: "book" })],
       callouts: [
         { kind: "year", x: 70, y: 24, text: "1974" },
@@ -213,6 +216,7 @@ const ch1: Chapter = {
     }),
     B("c1_7", {
       bg: "church",
+      cam: "shake",
       sfx: "rustle",
       chars: [fry({ x: 36, mood: "shock", pose: "head" })],
       props: [
@@ -227,6 +231,7 @@ const ch1: Chapter = {
     }),
     B("c1_8", {
       bg: "church",
+      cam: "punch",
       sfx: "ding",
       chars: [fry({ x: 34, mood: "excited", pose: "hold", holding: "postit" })],
       props: [{ name: "book", x: 70, y: 66, size: 0.26, delay: 0.3 }],
@@ -250,17 +255,16 @@ const ch1: Chapter = {
     ),
     B("c1_10", {
       bg: "office",
+      cam: "out",
       sfx: "cash",
-      chars: [fryOffice({ x: 28, mood: "happy", pose: "hold", holding: "postits" }), cowork({ x: 58, mood: "happy", pose: "up", flip: true })],
-      props: [
-        { name: "postit", x: 78, y: 32, size: 0.13, rot: -8, delay: 0.6 },
-        { name: "postit", x: 86, y: 46, size: 0.13, rot: 10, delay: 0.9 },
-        { name: "postit", x: 72, y: 50, size: 0.13, rot: -4, delay: 1.2 },
-      ],
-      callouts: [
-        { kind: "year", x: 50, y: 14, text: "1980" },
-        { kind: "badge", x: 50, y: 28, text: "NATIONWIDE", color: "#2FB36D", delay: 1.0 },
-      ],
+      map: {
+        center: [-98, 39],
+        fromCenter: [-115, 44],
+        highlightIso: ["840"],
+        pinLabel: "USA • 1980",
+        pinSub: "POST-IT GOES NATIONAL",
+      },
+      chars: [fryOffice({ x: 24, y: 90, scale: 0.72, mood: "happy", pose: "hold", holding: "postits" })],
     }),
     B(
       "c1_11",
@@ -289,6 +293,7 @@ const ch2: Chapter = {
   color: "#FF8A3D",
   hook: B("c2_h", {
     bg: "sunburst",
+    cam: "punch",
     sfx: "zap",
     chars: [percy({ x: 38, mood: "shock", pose: "head" })],
     props: [{ name: "candy", x: 68, y: 62, size: 0.22, rot: -10, shake: true, delay: 0.3 }],
@@ -297,15 +302,19 @@ const ch2: Chapter = {
   beats: [
     B("c2_1", {
       bg: "factory",
-      chars: [percy({ x: 32, mood: "happy", pose: "point" })],
-      props: [{ name: "radar", x: 68, y: 56, size: 0.28, float: true }],
-      callouts: [
-        { kind: "year", x: 68, y: 20, text: "1945" },
-        { kind: "badge", x: 30, y: 24, text: "RAYTHEON", color: "#2F80ED", delay: 0.9 },
-      ],
+      cam: "in",
+      map: {
+        center: [-71.2, 42.3],
+        fromCenter: [-92, 38],
+        highlightIso: ["840"],
+        pinLabel: "MASSACHUSETTS • 1945",
+        pinSub: "RAYTHEON RADAR LAB",
+      },
+      chars: [percy({ x: 24, y: 90, scale: 0.72, mood: "happy", pose: "point" })],
     }),
     B("c2_2", {
       bg: "factory",
+      cam: "shake",
       sfx: "zap",
       chars: [percy({ x: 34, mood: "shock", pose: "head" })],
       props: [
@@ -328,6 +337,7 @@ const ch2: Chapter = {
     ),
     B("c2_4", {
       bg: "factory",
+      cam: "punch",
       sfx: "popcorn",
       chars: [percy({ x: 28, mood: "excited", pose: "up" })],
       props: [
@@ -365,6 +375,7 @@ const ch2: Chapter = {
     ),
     B("c2_7", {
       bg: "kitchen",
+      cam: "out",
       chars: [percy({ x: 26, mood: "happy", pose: "point", scale: 0.8 })],
       props: [{ name: "microwave", x: 68, y: 54, size: 0.4, delay: 0.3 }],
       callouts: [
@@ -401,6 +412,7 @@ const ch2: Chapter = {
     ),
     B("c2_10", {
       bg: "kitchen",
+      cam: "panL",
       sfx: "ding",
       chars: [percy({ x: 30, mood: "smug", pose: "think" })],
       props: [{ name: "microwave", x: 66, y: 56, size: 0.3 }],
@@ -420,6 +432,7 @@ const ch3: Chapter = {
   color: "#F4B942",
   hook: B("c3_h", {
     bg: "sunburst",
+    cam: "punch",
     sfx: "pop",
     chars: [rich({ x: 36, mood: "angry", pose: "point" })],
     props: [{ name: "fries", x: 68, y: 62, size: 0.22, delay: 0.4 }],
@@ -428,11 +441,15 @@ const ch3: Chapter = {
   beats: [
     B("c3_1", {
       bg: "restaurant",
-      chars: [crum({ x: 32, mood: "happy", pose: "hold", holding: "fries" })],
-      callouts: [
-        { kind: "year", x: 68, y: 22, text: "1853" },
-        { kind: "badge", x: 68, y: 38, text: "SARATOGA SPRINGS", color: "#2F80ED", delay: 0.9 },
-      ],
+      cam: "in",
+      map: {
+        center: [-73.78, 43.08],
+        fromCenter: [-90, 40],
+        highlightIso: ["840"],
+        pinLabel: "SARATOGA SPRINGS • 1853",
+        pinSub: "NEW YORK",
+      },
+      chars: [crum({ x: 24, y: 90, scale: 0.72, mood: "happy", pose: "hold", holding: "fries" })],
     }),
     B(
       "c3_2",
@@ -450,6 +467,7 @@ const ch3: Chapter = {
     ),
     B("c3_3", {
       bg: "kitchen",
+      cam: "shake",
       chars: [crum({ x: 32, mood: "angry", pose: "hold", holding: "potato" })],
       props: [
         { name: "pan", x: 70, y: 64, size: 0.28, delay: 0.6 },
@@ -462,6 +480,7 @@ const ch3: Chapter = {
     }),
     B("c3_4", {
       bg: "restaurant",
+      cam: "out",
       sfx: "ding",
       chars: [rich({ x: 30, mood: "excited", pose: "hold", holding: "chip" }), crum({ x: 66, mood: "shock", pose: "head", flip: true })],
       props: [{ name: "heart", x: 84, y: 40, size: 0.12, float: true, delay: 1.2 }],
@@ -483,6 +502,7 @@ const ch3: Chapter = {
     ),
     B("c3_6", {
       bg: "office",
+      cam: "punch",
       sfx: "ding",
       chars: [everyman({ x: 30, mood: "shock", pose: "point" })],
       props: [{ name: "book", x: 66, y: 60, size: 0.28 }],
@@ -529,6 +549,7 @@ const ch3: Chapter = {
     ),
     B("c3_10", {
       bg: "kitchen",
+      cam: "panR",
       chars: [crum({ x: 34, mood: "smug", pose: "point" })],
       props: [{ name: "chip", x: 68, y: 56, size: 0.24, float: true }],
       callouts: [{ kind: "badge", x: 68, y: 26, text: "MORE SALT.", color: "#2F80ED", delay: 1.2, size: 1.2 }],
@@ -544,6 +565,7 @@ const ch4: Chapter = {
   color: "#7ED957",
   hook: B("c4_h", {
     bg: "sunburst",
+    cam: "punch",
     sfx: "pop",
     chars: [george({ x: 36, mood: "angry", pose: "head" })],
     props: [{ name: "burr", x: 68, y: 56, size: 0.24, float: true, delay: 0.4 }],
@@ -552,11 +574,18 @@ const ch4: Chapter = {
   beats: [
     B("c4_1", {
       bg: "mountain",
-      chars: [george({ x: 20, mood: "happy", pose: "down", to: [48, 84] })],
-      callouts: [
-        { kind: "year", x: 72, y: 20, text: "1941" },
-        { kind: "badge", x: 72, y: 36, text: "THE ALPS", color: "#2F80ED", delay: 0.9 },
-      ],
+      cam: "in",
+      map: {
+        center: [7.5, 46.8],
+        fromCenter: [-6, 48],
+        highlightIso: ["756", "250"],
+        routeFrom: [7.5, 46.8],
+        routeTo: [4.83, 45.76],
+        pinLabel: "SWISS ALPS • 1941",
+        pinSub: "SWITZERLAND -> FRANCE",
+        zoom: 1.05,
+      },
+      chars: [george({ x: 24, y: 90, scale: 0.72, mood: "happy", pose: "point" })],
     }),
     B(
       "c4_2",
@@ -585,6 +614,7 @@ const ch4: Chapter = {
     ),
     B("c4_4", {
       bg: "lab",
+      cam: "out",
       sfx: "ding",
       chars: [george({ x: 28, mood: "excited", pose: "point" })],
       props: [{ name: "microscope", x: 52, y: 62, size: 0.3, delay: 0.3 }],
@@ -609,6 +639,7 @@ const ch4: Chapter = {
     ),
     B("c4_6", {
       bg: "office",
+      cam: "panL",
       chars: [george({ x: 28, mood: "sad", pose: "shrug" }), rich({ x: 70, mood: "smug", pose: "shrug", flip: true })],
       callouts: [
         { kind: "xmark", x: 50, y: 30, delay: 0.8 },
@@ -630,6 +661,7 @@ const ch4: Chapter = {
     ),
     B("c4_8", {
       bg: "factory",
+      cam: "punch",
       sfx: "cash",
       chars: [george({ x: 28, mood: "happy", pose: "up" })],
       props: [{ name: "velcro", x: 64, y: 54, size: 0.28, float: true }],
@@ -654,6 +686,7 @@ const ch4: Chapter = {
     ),
     B("c4_10", {
       bg: "sky",
+      cam: "out",
       chars: [george({ x: 30, mood: "happy", pose: "hold", holding: "velcro" })],
       props: [{ name: "burr", x: 70, y: 66, size: 0.16, float: true }],
       callouts: [
@@ -672,6 +705,7 @@ const ch5: Chapter = {
   color: "#4CD1A0",
   hook: B("c5_h", {
     bg: "sunburst",
+    cam: "punch",
     sfx: "pop",
     chars: [fleming({ x: 36, mood: "happy", pose: "up" })],
     props: [{ name: "suitcase", x: 68, y: 64, size: 0.22, delay: 0.4 }],
@@ -680,12 +714,15 @@ const ch5: Chapter = {
   beats: [
     B("c5_1", {
       bg: "lab",
-      chars: [fleming({ x: 32, mood: "shock", pose: "shrug" })],
-      props: [{ name: "calendar", x: 66, y: 54, size: 0.24 }],
-      callouts: [
-        { kind: "year", x: 66, y: 18, text: "1928" },
-        { kind: "badge", x: 66, y: 76, text: "LONDON · SEPT.", color: "#2F80ED", delay: 0.9 },
-      ],
+      cam: "in",
+      map: {
+        center: [-0.12, 51.5],
+        fromCenter: [-16, 46],
+        highlightIso: ["826"],
+        pinLabel: "LONDON • 1928",
+        pinSub: "ST. MARY'S LAB",
+      },
+      chars: [fleming({ x: 24, y: 90, scale: 0.72, mood: "shock", pose: "shrug" })],
     }),
     B(
       "c5_2",
@@ -704,6 +741,7 @@ const ch5: Chapter = {
     ),
     B("c5_3", {
       bg: "lab",
+      cam: "out",
       sfx: "ding",
       chars: [fleming({ x: 26, mood: "shock", pose: "point" })],
       props: [{ name: "petri", x: 62, y: 52, size: 0.34, delay: 0.3 }],
@@ -714,6 +752,7 @@ const ch5: Chapter = {
     }),
     B("c5_4", {
       bg: "lab",
+      cam: "punch",
       chars: [fleming({ x: 30, mood: "excited", pose: "hold", holding: "flask" })],
       props: [{ name: "paper", x: 68, y: 58, size: 0.24, rot: 6 }],
       callouts: [
@@ -746,6 +785,7 @@ const ch5: Chapter = {
     ),
     B("c5_7", {
       bg: "lab",
+      cam: "panR",
       chars: [florey({ x: 24, mood: "happy", pose: "point" }), cowork2({ x: 56, mood: "excited", pose: "up", flip: true, acc: ["coat"] })],
       props: [{ name: "flask", x: 82, y: 62, size: 0.2, float: true }],
       callouts: [
@@ -782,6 +822,7 @@ const ch5: Chapter = {
     ),
     B("c5_10", {
       bg: "hall",
+      cam: "out",
       sfx: "sparkle",
       chars: [fleming({ x: 22, mood: "happy", pose: "up" }), florey({ x: 50, mood: "happy", pose: "up" }), cowork({ x: 78, mood: "happy", pose: "up", acc: ["coat"] })],
       callouts: [
@@ -800,6 +841,7 @@ const ch6: Chapter = {
   color: "#FF6B8B",
   hook: B("c6_h", {
     bg: "sunburst",
+    cam: "punch",
     sfx: "pop",
     chars: [frank({ x: 38, mood: "shock", pose: "up" })],
     props: [{ name: "popsicle", x: 68, y: 56, size: 0.26, float: true, delay: 0.4 }],
@@ -808,14 +850,19 @@ const ch6: Chapter = {
   beats: [
     B("c6_1", {
       bg: "sky",
-      chars: [frank({ x: 32, mood: "happy", pose: "hold", holding: "soda", scale: 0.9 })],
-      callouts: [
-        { kind: "year", x: 68, y: 22, text: "1905" },
-        { kind: "badge", x: 68, y: 38, text: "SAN FRANCISCO", color: "#2F80ED", delay: 0.9 },
-      ],
+      cam: "in",
+      map: {
+        center: [-122.4, 37.77],
+        fromCenter: [-100, 39],
+        highlightIso: ["840"],
+        pinLabel: "SAN FRANCISCO • 1905",
+        pinSub: "CALIFORNIA",
+      },
+      chars: [frank({ x: 24, y: 90, scale: 0.68, mood: "happy", pose: "hold", holding: "soda" })],
     }),
     B("c6_2", {
       bg: "dusk",
+      cam: "panL",
       chars: [frank({ x: 30, mood: "neutral", pose: "shrug", scale: 0.9 }), mom({ x: 70, mood: "happy", pose: "wave", flip: true })],
       props: [{ name: "soda", x: 52, y: 66, size: 0.2, delay: 0.4 }],
       callouts: [{ kind: "bubble", x: 30, y: 22, icon: "question", delay: 1.5 }],
@@ -837,6 +884,7 @@ const ch6: Chapter = {
     ),
     B("c6_4", {
       bg: "sky",
+      cam: "punch",
       sfx: "sparkle",
       chars: [frank({ x: 30, mood: "excited", pose: "hold", holding: "popsicle", scale: 0.9 })],
       callouts: [
@@ -865,6 +913,7 @@ const ch6: Chapter = {
     ),
     B("c6_7", {
       bg: "street",
+      cam: "out",
       sfx: "cash",
       chars: [frank({ x: 30, mood: "happy", pose: "hold", holding: "popsicle", scale: 1.1 })],
       props: [{ name: "coin", x: 70, y: 50, size: 0.2, float: true }],
@@ -897,6 +946,7 @@ const ch6: Chapter = {
     ),
     B("c6_10", {
       bg: "night",
+      cam: "in",
       sfx: "sparkle",
       chars: [frank({ x: 36, mood: "smug", pose: "hold", holding: "popsicle", scale: 1.0 })],
       props: [

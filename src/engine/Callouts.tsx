@@ -33,9 +33,11 @@ export const Callout: React.FC<{ spec: CalloutSpec; index: number }> = ({ spec, 
   };
 
   switch (spec.kind) {
-    case "badge":
+    case "badge": {
+      const longPortrait = L.portrait && (spec.text ?? "").length > 14;
+      const badgeLeft = longPortrait ? Math.min(Math.max(left, L.w * 0.38), L.w * 0.56) : left;
       return (
-        <div style={wrap}>
+        <div style={{ ...wrap, left: badgeLeft }}>
           <div
             style={{
               background: spec.color ?? "#2FB36D",
@@ -44,13 +46,17 @@ export const Callout: React.FC<{ spec: CalloutSpec; index: number }> = ({ spec, 
               padding: `${size * 0.014}px ${size * 0.03}px`,
               boxShadow: `0 ${size * 0.008}px 0 ${OUTLINE}`,
               ...outlined(spec.textColor ?? "#FFFFFF", size * 0.004),
-              fontSize: size * 0.05,
+              fontSize: size * (longPortrait ? 0.042 : 0.05),
+              maxWidth: L.portrait ? L.w * 0.78 : undefined,
+              whiteSpace: longPortrait ? "normal" : "nowrap",
+              textAlign: "center",
             }}
           >
             {spec.text}
           </div>
         </div>
       );
+    }
     case "year":
       return (
         <div style={wrap}>
